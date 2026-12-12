@@ -5,11 +5,8 @@ import java.util.function.BooleanSupplier;
 
 public class UserMealWithExcess {
     private final LocalDateTime dateTime;
-
     private final String description;
-
     private final int calories;
-
     private final BooleanSupplier excess;
 
     public UserMealWithExcess(LocalDateTime dateTime, String description, int calories, boolean excess) {
@@ -36,3 +33,4 @@ public class UserMealWithExcess {
                 '}';
     }
 }
+
