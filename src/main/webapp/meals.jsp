@@ -25,6 +25,9 @@
     <h3><a href="index.html">Home</a></h3>
     <hr>
     <h2>Meals</h2>
+    <div style="margin: 0 0 10px 0">
+        <a href="meals?action=create">Add Meal</a>
+    </div>
     <table>
         <tr>
             <td>Date</td>
@@ -38,8 +41,8 @@
                 <td>${TimeUtil.toString(meal.getDateTime())}</td>
                 <td>${meal.getDescription()}</td>
                 <td>${meal.getCalories()}</td>
-                <td><a href="#">Update</a></td>
-                <td><a href="#">Delete</a></td>
+                <td><a href="meals?action=update&id=${meal.getId()}">Update</a></td>
+                <td><a href="meals?action=delete&id=${meal.getId()}">Delete</a></td>
             </tr>
         </c:forEach>
     </table>
