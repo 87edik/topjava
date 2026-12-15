@@ -31,18 +31,18 @@
     <table>
         <tr>
             <td>Date</td>
-            <td>Desctiption</td>
+            <td>Description</td>
             <td>Calories</td>
             <td></td>
             <td></td>
         </tr>
         <c:forEach items="${mealsTo}" var="meal">
             <tr class="${meal.excess ? 'red' : 'green'}">
-                <td>${TimeUtil.toString(meal.getDateTime())}</td>
-                <td>${meal.getDescription()}</td>
-                <td>${meal.getCalories()}</td>
-                <td><a href="meals?action=update&id=${meal.getId()}">Update</a></td>
-                <td><a href="meals?action=delete&id=${meal.getId()}">Delete</a></td>
+                <td>${TimeUtil.toString(meal.dateTime)}</td>
+                <td>${meal.description}</td>
+                <td>${meal.calories}</td>
+                <td><a href="meals?action=update&id=${meal.id}">Update</a></td>
+                <td><a href="meals?action=delete&id=${meal.id}">Delete</a></td>
             </tr>
         </c:forEach>
     </table>

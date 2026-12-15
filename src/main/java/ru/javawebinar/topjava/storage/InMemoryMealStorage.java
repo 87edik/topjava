@@ -15,7 +15,7 @@ public class InMemoryMealStorage implements MealStorage {
     private final AtomicInteger counter = new AtomicInteger(0);
 
     {
-        MealsUtil.MEALS.forEach(this::save);
+        MealsUtil.meals.forEach(this::save);
     }
 
     @Override
