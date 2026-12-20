@@ -8,20 +8,23 @@ import ru.javawebinar.topjava.repository.MealRepository;
 import ru.javawebinar.topjava.util.DateTimeUtil;
 import ru.javawebinar.topjava.util.MealsUtil;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.Month;
-import java.util.*;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 @Repository
 public class InMemoryMealRepository implements MealRepository {
     private static final Logger log = LoggerFactory.getLogger(InMemoryMealRepository.class);
+    private static final Comparator<Meal> MEAL_CMP = Comparator.comparing(Meal::getDateTime).reversed();
     private final Map<Integer, Map<Integer, Meal>> mealsMap = new ConcurrentHashMap<>();
     private final AtomicInteger counter = new AtomicInteger(0);
-    private static final Comparator<Meal> MEAL_CMP = Comparator.comparing(Meal::getDateTime).reversed();
 
     {
         MealsUtil.meals.forEach(meal -> save(meal, 1));
@@ -66,23 +69,23 @@ public class InMemoryMealRepository implements MealRepository {
     @Override
     public List<Meal> getAll(int userId) {
         log.info("getAll for user {}", userId);
-        Map<Integer, Meal> userMeals = mealsMap.get(userId);
-        if (userMeals == null) {
-            return Collections.emptyList();
-        }
-        return userMeals.values().stream().sorted(MEAL_CMP).collect(Collectors.toList());
+        return filterByPredicate(userId, meal -> true);
     }
 
     @Override
     public List<Meal> getBetweenHalfOpen(LocalDateTime startDateTime, LocalDateTime endDateTime, int userId) {
         log.info("getBetweenHalfOpen for user {}", userId);
+        return filterByPredicate(userId, meal -> DateTimeUtil.isBetweenHalfOpen(meal.getDateTime(), startDateTime, endDateTime));
+    }
 
+    private List<Meal> filterByPredicate(int userId, Predicate<Meal> filter) {
         Map<Integer, Meal> userMeals = mealsMap.get(userId);
         if (userMeals == null) {
             return Collections.emptyList();
         }
+
         return userMeals.values().stream()
-                .filter(meal -> !meal.getDateTime().isBefore(startDateTime) && meal.getDateTime().isBefore(endDateTime))
+                .filter(filter)
                 .sorted(MEAL_CMP).collect(Collectors.toList());
     }
 }

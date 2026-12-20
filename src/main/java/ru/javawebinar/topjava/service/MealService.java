@@ -2,13 +2,10 @@ package ru.javawebinar.topjava.service;
 
 import org.springframework.stereotype.Service;
 import ru.javawebinar.topjava.model.Meal;
-import ru.javawebinar.topjava.model.User;
 import ru.javawebinar.topjava.repository.MealRepository;
-import ru.javawebinar.topjava.repository.UserRepository;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.List;
 
 import static ru.javawebinar.topjava.util.ValidationUtil.checkNotFound;
@@ -39,6 +36,7 @@ public class MealService {
     }
 
     public List<Meal> getBetweenInclusive(LocalDate startDate, LocalDate endDate, int userId) {
+
         LocalDateTime startDateTime;
         if (startDate == null) {
             startDateTime = LocalDateTime.of(1, 1, 1, 0, 0);
