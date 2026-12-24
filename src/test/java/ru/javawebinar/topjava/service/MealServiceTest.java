@@ -32,7 +32,9 @@ public class MealServiceTest {
     static {
         // Only for postgres driver logging
         // It uses java.util.logging and logged via jul-to-slf4j bridge
-        SLF4JBridgeHandler.install();
+        if(!SLF4JBridgeHandler.isInstalled()){
+            SLF4JBridgeHandler.install();
+        }
     }
 
     @Autowired
@@ -109,7 +111,7 @@ public class MealServiceTest {
     @Test
     public void updateNotOwner() {
         assertThrows(NotFoundException.class, () -> {
-            service.update(meal9, USER_ID);
+            service.update(mealAdmin2, USER_ID);
         });
     }
 
@@ -123,7 +125,11 @@ public class MealServiceTest {
     public void getBetweenInclusive() {
         List<Meal> meals = service.getBetweenInclusive(LocalDate.of(2020, 1, 30), LocalDate.of(2020, 1, 30), USER_ID);
         assertMatch(meals, meal3, meal2, meal1);
-        meals = service.getBetweenInclusive(null, null, USER_ID);
+    }
+
+    @Test
+    public void getBetweenInclusiveWithNull() {
+        List<Meal> meals = service.getBetweenInclusive(null, null, USER_ID);
         assertMatch(meals, MealTestData.meals);
     }
 }
